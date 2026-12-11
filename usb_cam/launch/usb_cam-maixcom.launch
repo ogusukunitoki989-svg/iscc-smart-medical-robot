@@ -1,0 +1,10 @@
+<launch>
+  <node name="stable_qr_receiver" pkg="usb_cam" type="stable_qr_receiver.py" output="screen" />
+
+  <node name="referee_communicator" pkg="usb_cam" type="referee_communicator.py" output="screen">
+      <param name="server_ip" value="10.159.50.153" />
+      <param name="server_port" value="8888" />
+      <param name="robot_id" value="1" />
+      <param name="tolerance" value="0.25" />
+  </node>
+</launch>

@@ -1,0 +1,37 @@
+base_global_planner: "global_planner/GlobalPlanner"   # B方案：换回 GlobalPlanner（此前丢失项）
+
+### replanning
+controller_frequency: 30.0   # run controller at 5.0 Hz 5-10
+controller_patience: 8.0    # if the controller failed, clear obstacles and retry; after 15.0 s, abort and replan
+planner_frequency: 0.0       # 以 1 Hz 更新全局路径，避免一次失败后长期沿用失效路径
+planner_patience: 5.0        # 给全局规划器和代价地图更新留出时间
+max_planning_retries: 5      # 连续失败后进入仅清图的恢复流程
+oscillation_timeout: 10.0    # abort controller and trigger recovery behaviors after 30.0 s  ---10
+
+### recovery behaviors
+recovery_behavior_enabled: false          # 开启下方仅清理代价地图的恢复流程
+clearing_rotation_allowed: false        # 【核心新增】绝对禁止原地旋转！阿克曼铁律！
+
+# 重写自救动作：只使用“清理代价地图”，坚决不用“旋转”
+recovery_behaviors: 
+  - {name: conservative_reset, type: clear_costmap_recovery/ClearCostmapRecovery}
+  - {name: aggressive_reset, type: clear_costmap_recovery/ClearCostmapRecovery}
+
+
+# 恢复行为参数：必须放在各自行为命名空间下，插件才会读取
+# （原顶层 conservative_reset_dist 无人读取，已删除）
+conservative_reset:
+  reset_distance: 3.6              # 保留机器人周围 ±1.8m 内的障碍层，清除范围以外的残影
+  layer_names: ["obstacle_layer"]  # 必须和 costmap plugins 层名一致，勿加 static_layer
+  affected_maps: both
+  force_updating: true
+
+aggressive_reset:
+  reset_distance: 1.8              # 保留机器人周围 ±0.9m 内的障碍层，第二级扩大清理范围
+  layer_names: ["obstacle_layer"]
+  affected_maps: both
+  force_updating: true
+
+### oscillation
+oscillation_distance: 0.2               # 【核心新增】缩小震荡判定距离，允许窄道揉库
+

@@ -1,0 +1,55 @@
+<launch>
+  <group ns="car1">
+    <node name="usb_cam_car1" pkg="usb_cam" type="usb_cam_node" output="screen" respawn="true">
+      <param name="video_device" value="/dev/video0" /> 
+      <param name="image_width" value="640" />
+      <param name="image_height" value="480" />
+      <param name="pixel_format" value="yuyv" />
+      <param name="camera_frame_id" value="usb_cam" />
+      <param name="io_method" value="mmap"/>
+      <param name="framerate" value="15" />
+      
+      <param name="exposure_auto" type="int" value="1"/>
+      <param name="exposure_absolute" type="int" value="5"/>
+      <param name="contrast" type="int" value="50"/>
+      <param name="brightness" type="int" value="10"/>
+      <param name="gain" type="int" value="6"/>
+      <param name="sharpness" type="int" value="7"/>
+      <param name="white_balance_temperature_auto" type="int" value="0"/>
+      <param name="white_balance_temperature" type="int" value="4500"/>
+      
+      <remap from="~image_raw" to="camera/image_raw"/>
+    </node>
+
+    <node name="qr_scanner_car1" pkg="usb_cam" type="qr_scanner.py" output="screen" respawn="true">
+      <!-- 板一专用：基础曝光 + ROI 小范围自动微调；正式投票期间锁定曝光。 -->
+      <param name="exposure_governor" type="bool" value="true" />
+      <rosparam param="exposure_ladder">[200, 250, 300, 350, 400]</rosparam>
+      <param name="exposure_base" type="int" value="300" />
+      <param name="exposure_min" type="int" value="200" />
+      <param name="saturation_threshold" type="double" value="0.05" />
+      <param name="highlight_threshold" type="int" value="150" />
+      <param name="meter_timeout" type="double" value="1.5" />
+      <param name="max_meter_steps" type="int" value="4" />
+      <param name="meter_accept_frames" type="int" value="1" />
+      <param name="meter_accept_codes" type="int" value="1" />
+      <param name="meter_roi_margin" type="double" value="0.12" />
+      <param name="exposure_settle_time" type="double" value="0.15" />
+
+      <!-- 板一定位和正式发布条件。现场只需改这里，不必再改 Python。 -->
+      <!-- 0=Otsu 自动阈值；填正数（如90）可切回固定阈值。 -->
+      <param name="board_binary_threshold" type="int" value="0" />
+      <param name="settle_delay" type="double" value="0.5" />
+      <param name="burst_frames" type="int" value="4" />
+      <param name="required_confirmations" type="int" value="2" />
+      <!-- 四格（二维码或空格）全部确认后立即发布；任务筛选由 8 版执行。 -->
+      <param name="min_expected_codes" type="int" value="1" />
+      <param name="min_expected_tasks" type="int" value="0" />
+      <param name="scan_timeout" type="double" value="15.0" />
+    </node>
+  </group>
+
+  <!-- 板二识别节点自带 <group ns="car1">，必须放在上面的 group 之外，否则会嵌成 /car1/car1 -->
+  <!-- 它依赖上面的 usb_cam_car1 提供 /car1/camera/image_raw；起这个之后不要再单独 roslaunch board2.launch -->
+  <include file="$(find usb_cam)/launch/board2.launch"/>
+</launch>

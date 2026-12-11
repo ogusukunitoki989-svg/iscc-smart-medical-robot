@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<launch>
+  <rosparam command="load" file="$(find tts)/config/tts_params.yaml" />
+  <arg name="package_path" default="$(find tts)" />
+  <arg name="tts_ori" default="woshishunziwoyaochufale" />
+  <arg name="out_name" default="test" />
+
+  <node pkg="tts" type="tts_node" name="tts_node" output="screen">
+    <param name="source_path" type="string" value="$(find tts)"/>
+    <param name="tts_text" type="string" value="语音合成测试"/>
+    <param name="out_name" type="string" value="$(arg out_name)"/>
+    <param name="speed" type="int" value="100"/>
+  </node>
+</launch>

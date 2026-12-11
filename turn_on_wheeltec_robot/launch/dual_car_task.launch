@@ -1,0 +1,21 @@
+<launch>
+  <group ns="car1">
+    <node name="multi_robot_navigator" pkg="turn_on_wheeltec_robot" type="new.py" output="screen">
+      <param name="robot_name" value="car1" />
+      <param name="task_low_threshold" value="2" />
+      <param name="offline_timeout" value="15.0" />
+      <param name="stuck_timeout" value="60.0" />
+      <param name="task_timeout" value="90.0" />
+    </node>
+  </group>
+
+  <group ns="car2">
+    <node name="multi_robot_navigator" pkg="turn_on_wheeltec_robot" type="new.py" output="screen">
+      <param name="robot_name" value="car2" />
+      <param name="task_low_threshold" value="2" />
+      <param name="offline_timeout" value="15.0" />
+      <param name="stuck_timeout" value="60.0" />
+      <param name="task_timeout" value="90.0" />
+    </node>
+  </group>
+</launch>

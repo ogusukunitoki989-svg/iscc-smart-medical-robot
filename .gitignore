@@ -1,0 +1,110 @@
+# ============================
+# 通用缓存 / 临时文件 / 备份
+# ============================
+__pycache__/
+*.py[cod]
+.*.pyc
+*.pyc_check
+*$py.class
+*.bak
+*.bak_*
+*.bak-*
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+/tmp/
+
+# ROS 构建产物
+/build/
+/devel/
+/install/
+/logs/
+
+# ============================
+# 敏感信息与闭源 SDK 二进制
+# ============================
+/tts_make/config/tts_params.yaml
+/tts_make/config/bin/
+/tts_make/libs/
+/tts_make/launch/temp_*.launch
+/tts_make/launch/make_audios.sh
+/tts_make/audio/shunzi.wav
+/tts_make/audio/test.wav
+/tts_make/audio/bantwo.wav
+task_md5.xlsx
+
+# ============================
+# 本地冗余备份与非核心代码资产（保留在本地）
+# ============================
+/全刷新应用的版本/
+/裁判软件_复赛版_每分钟后台递补_20261024/
+/药房报名PPT素材/
+/智检协运_大创项目/
+/release/
+/tests/
+/extract_pharmacy.py
+/ISCC的tips.docx
+/记住这里是需要用的指令.txt
+
+# ============================
+# 仅保留最终有效代码与当前车型配置，过滤历史废稿与无关车型
+# ============================
+# 1) 过滤 turn_on_wheeltec_robot 历史迭代旧脚本（保留 new_all_11.py、sumtwo_1b0.py 及核心工具）
+/turn_on_wheeltec_robot/scripts/new.py
+/turn_on_wheeltec_robot/scripts/new_927.py
+/turn_on_wheeltec_robot/scripts/new_928.py
+/turn_on_wheeltec_robot/scripts/new_all_0.py
+/turn_on_wheeltec_robot/scripts/new_all_1.py
+/turn_on_wheeltec_robot/scripts/new_all_1_old.py
+/turn_on_wheeltec_robot/scripts/new_all_2.py
+/turn_on_wheeltec_robot/scripts/new_all_3.py
+/turn_on_wheeltec_robot/scripts/new_all_4.py
+/turn_on_wheeltec_robot/scripts/new_all_5.py
+/turn_on_wheeltec_robot/scripts/new_all_6.py
+/turn_on_wheeltec_robot/scripts/new_all_7.py
+/turn_on_wheeltec_robot/scripts/new_all_71.py
+/turn_on_wheeltec_robot/scripts/new_all_8.py
+/turn_on_wheeltec_robot/scripts/new_all_9.py
+/turn_on_wheeltec_robot/scripts/new_all_10.py
+/turn_on_wheeltec_robot/scripts/new_b2.py
+/turn_on_wheeltec_robot/scripts/send_mark.py
+
+# 2) 仅保留当前阿克曼车型 (mini_akm) 参数与 URDF，过滤其他 30+ 无关车型模板
+/turn_on_wheeltec_robot/params_costmap_car/*
+!/turn_on_wheeltec_robot/params_costmap_car/param_mini_akm/
+/turn_on_wheeltec_robot/urdf/*
+!/turn_on_wheeltec_robot/urdf/mini_akm_robot.urdf
+
+# 3) 仅保留赛场实际地图，过滤默认示例地图
+/turn_on_wheeltec_robot/map/WHEELTEC*
+/turn_on_wheeltec_robot/map/map.pgm
+/turn_on_wheeltec_robot/map/map.yaml
+
+# 4) 过滤备份/无关 3D 视觉导航 launch
+/turn_on_wheeltec_robot/launch/3d_*.launch
+/turn_on_wheeltec_robot/launch/ar_label.launch
+/turn_on_wheeltec_robot/launch/navigation (copy).launch
+/turn_on_wheeltec_robot/launch/pure3d_*.launch
+/turn_on_wheeltec_robot/launch/rrt_slam.launch
+/turn_on_wheeltec_robot/launch/simple.launch
+/turn_on_wheeltec_robot/launch/wheeltec_camera.launch
+/turn_on_wheeltec_robot/launch/include/amcl_927_initpose_backup.launch
+/turn_on_wheeltec_robot/launch/include/algorithm_hector.launch
+/turn_on_wheeltec_robot/launch/include/algorithm_karto.launch
+/turn_on_wheeltec_robot/launch/include/dwa_local_planner*.launch
+/turn_on_wheeltec_robot/launch/include/rtabmap_*.launch
+/turn_on_wheeltec_robot/launch/include/teb_local_planner6-22.launch
+/turn_on_wheeltec_robot/launch/include/teb_local_planner_pure3d.launch
+/turn_on_wheeltec_robot/params_costmap_common/costmap_common_params_pure3d.yaml
+
+# 5) 过滤 usb_cam 历史废稿与杂图
+/usb_cam/scripts/beedog.jpg
+/usb_cam/scripts/qr_scanner_old.py
+/usb_cam/scripts/qr_scanner_106.py
+/usb_cam/scripts/app_read.py
+/usb_cam/scripts/image_read.py
+/usb_cam/.travis.yml
+/usb_cam/mainpage.dox
+/usb_cam/CHANGELOG.rst

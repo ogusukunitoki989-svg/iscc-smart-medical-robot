@@ -1,0 +1,23 @@
+<launch>
+  <!-- 识别板二：化验区状态识别（空闲 / 忙碌需等待 n 秒） -->
+  <!-- 放在 car1 命名空间下，与 qr_scanner / referee_communicator 对齐：
+       订阅 /car1/camera/image_raw，发布 /car1/board2/result（referee_communicator 已在订阅此话题） -->
+  <arg name="save_dir"     default="/tmp/b2frames"/>
+  <arg name="triggered"    default="true"/>
+  <arg name="templates_dir" default="$(find usb_cam)/data/board2_templates"/>
+
+  <group ns="car1">
+    <node name="board2_scanner_car1" pkg="usb_cam" type="board2_scanner.py" output="screen" respawn="true">
+      <param name="image_topic"    value="camera/image_raw"/>
+      <param name="result_topic"   value="board2/result"/>
+      <param name="templates_dir"  value="$(arg templates_dir)"/>
+      <param name="min_score"      value="0.55"/>
+      <param name="decide_timeout" value="7.0"/>
+      <param name="vote_frames"    value="3"/>
+      <param name="repub_interval" value="8.0"/>
+      <param name="triggered"      value="$(arg triggered)"/>
+      <param name="save_dir"       value="$(arg save_dir)"/>
+      <param name="debug"          value="true"/>
+    </node>
+  </group>
+</launch>

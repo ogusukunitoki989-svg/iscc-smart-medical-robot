@@ -1,0 +1,16 @@
+<launch>
+  <node name="master_discovery" pkg="master_discovery_fkie" type="master_discovery" output="screen" />
+
+  <node name="master_sync" pkg="master_sync_fkie" type="master_sync" output="screen">
+    <rosparam param="sync_topics">
+      ['/task_update', '/scan_state', '/car1/state', '/car2/state']
+    </rosparam>
+
+    <rosparam param="ignore_nodes">
+      ['/.*']
+    </rosparam>
+    <rosparam param="ignore_topics">
+      ['/.*']
+    </rosparam>
+    </node>
+</launch>

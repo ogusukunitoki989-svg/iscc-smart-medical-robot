@@ -1,0 +1,16 @@
+# 科大讯飞离线语音合成配置模板
+# 使用前请复制本文件为 tts_params.yaml，并填入您自己申请的讯飞 AppID。
+appid: YOUR_XFYUN_APPID
+
+# rdn:           合成音频数字发音方式 (0=数值优先, 1=完全数值, 2=完全字符串, 3=字符串优先)
+# volume:        合成音频的音量 [0, 100]
+# pitch:         合成音频的音调 [0, 100]
+# speed:         合成音频的语速 [0, 100]
+# voice_name:    合成发音人 (如 xiaoyan, xiaofeng)
+# sample_rate:   合成音频采样率 (16000 / 8000)
+rdn: 0
+volume: 100
+pitch: 50
+speed: 75
+voice_name: xiaoyan
+sample_rate: 16000
